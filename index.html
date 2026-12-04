@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Totem Build Challenge: build the coolest agent swarm</title>
-<meta name="description" content="Build the coolest agent swarm using Totem. Work on it in person Friday, December 4, 5 to 7:30 PM PT at Entrepreneurs First, 501 Folsom. Submissions are due Friday, December 18.">
+<meta name="description" content="Build the coolest agent swarm using Totem. Work on it in person Friday, December 4, 2026, 5:00 to 7:30 PM PT at Entrepreneurs First, 501 Folsom St, San Francisco. Submissions are due Friday, December 18, 2026.">
 <meta property="og:title" content="Totem Build Challenge: build the coolest agent swarm">
-<meta property="og:description" content="Build day Friday, December 4, 5 to 7:30 PM PT at Entrepreneurs First. Submissions due Friday, December 18.">
+<meta property="og:description" content="Build day Friday, December 4, 2026, 5:00 to 7:30 PM PT at Entrepreneurs First. Submissions due Friday, December 18, 2026.">
+<meta property="og:url" content="https://totemlayer.com/build-challenge">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://totemlayer.com/build-challenge">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 @font-face {
@@ -17,17 +20,29 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Teko";
+  src: url("fonts/Teko.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
-  --bg: #211927;
-  --bg-deep: #140f18;
-  --panel: #0c0a0e;
-  --ink: #f6f3f8;
-  --muted: #b7adc2;
-  --faint: #8d8298;
-  --line: rgba(255,255,255,0.08);
-  --lime: #e7ff4a;
-  --lime-ink: #14110a;
-  --radius: 28px;
+  --bg: #050814;
+  --ink: #f7f8fc;
+  --muted: #c9d0e4;
+  --faint: #8e97b3;
+  --lime: #d6ff3f;
+  --lime-ink: #10140a;
+  --line: rgba(255,255,255,0.1);
+  --blue: #2f6bff;
+  --cyan: #2ec8ff;
+  --green: #3dcc6a;
+  --yellow: #f0d23a;
+  --orange: #ff8a2b;
+  --red: #ff4d6a;
+  --pink: #ff4fa8;
+  --violet: #8b6cff;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -35,8 +50,22 @@ body {
   margin: 0;
   color: var(--ink);
   background-color: var(--bg);
-  background-image: url("pattern.svg");
-  background-size: 84px 48px;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, rgba(255,255,255,0.85), transparent 60%),
+    radial-gradient(1px 1px at 18% 28%, rgba(255,255,255,0.7), transparent 60%),
+    radial-gradient(1.4px 1.4px at 32% 8%, rgba(255,255,255,0.8), transparent 60%),
+    radial-gradient(1px 1px at 46% 22%, rgba(255,255,255,0.55), transparent 60%),
+    radial-gradient(1.6px 1.6px at 62% 14%, rgba(255,255,255,0.75), transparent 60%),
+    radial-gradient(1px 1px at 74% 30%, rgba(255,255,255,0.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 88% 10%, rgba(255,255,255,0.8), transparent 60%),
+    radial-gradient(1px 1px at 12% 62%, rgba(255,255,255,0.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 28% 78%, rgba(255,255,255,0.7), transparent 60%),
+    radial-gradient(1px 1px at 52% 68%, rgba(255,255,255,0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 84%, rgba(255,255,255,0.75), transparent 60%),
+    radial-gradient(1px 1px at 90% 72%, rgba(255,255,255,0.6), transparent 60%),
+    radial-gradient(1.2px 1.2px at 40% 48%, rgba(255,255,255,0.45), transparent 60%),
+    url("pattern.svg");
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, 84px 48px;
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
   font-weight: 450;
   line-height: 1.45;
@@ -44,36 +73,92 @@ body {
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  background: var(--lime);
+  color: var(--lime-ink);
+  padding: 8px 12px;
+  border-radius: 999px;
+  z-index: 20;
+}
+.skip:focus { top: 12px; }
 
-.nav {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 22px 28px;
+.topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 6;
+  min-height: 92px;
+}
+.pennant {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  width: 132px;
+  background: #f7f8fc;
+  color: #0c1020;
+  text-align: center;
+  padding: 16px 8px 42px;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  z-index: 7;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+}
+.pennant img { width: 42px; height: 46px; margin: 0 auto 6px; filter: brightness(0); }
+.pennant .p-brand {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.pennant .p-sub {
+  margin-top: 8px;
+  font-family: Teko, sans-serif;
+  font-size: 22px;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.navpill {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 26px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: rgba(8, 12, 28, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
 }
-.brand {
+.navpill a {
+  text-decoration: none;
+  color: #e7ebf7;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.navpill a:hover { color: white; }
+
+.top-actions {
+  position: absolute;
+  right: 22px;
+  top: 18px;
   display: flex;
   align-items: center;
   gap: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 22px;
-  letter-spacing: -0.04em;
 }
-.brand img { width: 28px; height: 32px; }
-.nav-links { display: flex; align-items: center; gap: 22px; }
-.nav-links a.quiet {
-  text-decoration: none;
-  color: #d9d2e2;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-.nav-links a.quiet:hover { color: white; }
 
 .pill {
   display: inline-flex;
@@ -82,18 +167,21 @@ img { max-width: 100%; display: block; }
   background: var(--lime);
   color: var(--lime-ink);
   text-decoration: none;
-  font-weight: 650;
+  font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border-radius: 999px;
-  padding: 10px 10px 10px 18px;
+  padding: 11px 12px 11px 20px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 .pill .arrow {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #14110a;
+  background: #10140a;
   color: var(--lime);
   display: grid;
   place-items: center;
@@ -101,363 +189,545 @@ img { max-width: 100%; display: block; }
   line-height: 1;
 }
 .pill:hover { filter: brightness(1.05); }
-.pill.lg { font-size: 15px; padding: 12px 12px 12px 22px; }
-.pill.lg .arrow { width: 32px; height: 32px; }
+.pill:disabled { opacity: 0.65; cursor: wait; }
+.pill.lg { font-size: 16px; padding: 12px 12px 12px 24px; }
+.pill.lg .arrow { width: 34px; height: 34px; }
 
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 80px; }
-
-.hero-frame {
+.hero {
   position: relative;
-  margin-top: 8px;
-  border-radius: 36px;
+  min-height: 980px;
+  margin-top: 0;
   overflow: hidden;
-  background:
-    radial-gradient(80% 70% at 18% 0%, rgba(48, 72, 180, 0.45), transparent 60%),
-    radial-gradient(70% 80% at 90% 100%, rgba(90, 40, 140, 0.35), transparent 55%),
-    #07060a;
-  border: 1px solid rgba(255,255,255,0.06);
-  min-height: 520px;
-  aspect-ratio: 16 / 8.2;
 }
-.hero-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-copy {
-  position: relative;
+.hero-ribbons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
   z-index: 1;
-  min-height: inherit;
+}
+.stage {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 72px 28px;
+  padding-top: 0;
 }
-.eyebrow {
-  margin: 0;
-  color: var(--lime);
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.strap {
+  width: 28px;
+  height: 280px;
+  background: linear-gradient(90deg, #151515, #2a2a2a 45%, #111);
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
 }
-h1 {
-  margin: 18px 0 0;
-  font-size: clamp(48px, 8vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.055em;
-  font-weight: 560;
-  max-width: 12ch;
-}
-.lede {
-  margin: 22px auto 0;
-  max-width: 38ch;
-  color: #e4ddec;
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.4;
-}
-.hero-actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.meta-row {
-  margin-top: 28px;
+.strap span {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 10px 18px;
-  color: #d5cde0;
-  font-size: 15px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: rgba(255,255,255,0.72);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
 }
-.meta-row span { display: inline-flex; align-items: center; gap: 8px; }
-.dot { width: 4px; height: 4px; border-radius: 50%; background: #8d8298; }
-
-section { margin-top: 92px; }
-.section-kicker {
+.clip {
+  width: 78px;
+  height: 46px;
+  margin-top: -6px;
+  background: #0a0a0a;
+  border-radius: 10px 10px 14px 14px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.45);
+}
+.clip::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 28px;
+  height: 18px;
+  transform: translateX(-50%);
+  border: 3px solid #3a3a3a;
+  border-radius: 8px;
+}
+.badge {
+  width: min(520px, calc(100vw - 32px));
+  margin-top: -8px;
+  background: #10131c;
+  border: 3px solid #f0a24a;
+  border-radius: 28px;
+  padding: 28px 26px 22px;
+  position: relative;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+}
+.badge-kicker {
   text-align: center;
-  color: var(--lime);
+  color: #f0d23a;
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+.badge h1 {
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: clamp(72px, 12vw, 118px);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: white;
+}
+.badge-sub {
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: Teko, sans-serif;
+  font-size: clamp(36px, 6vw, 54px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.dash-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.dash-row i {
+  display: block;
+  width: 18px;
+  height: 5px;
+  border-radius: 99px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tile {
+  border-radius: 16px;
+  padding: 12px 14px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1.5px solid var(--tile, #f0d23a);
+  min-height: 92px;
+}
+.tile .k {
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 13px;
-  font-weight: 650;
-  margin: 0 0 12px;
+  color: var(--tile, #f0d23a);
+  font-weight: 700;
+}
+.tile .v {
+  margin-top: 6px;
+  font-family: Teko, sans-serif;
+  font-size: 40px;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+.tile .s {
+  margin-top: 2px;
+  color: #d5dbea;
+  font-size: 14px;
+}
+.badge-cta { display: flex; justify-content: center; margin-top: 16px; }
+.doodle {
+  position: absolute;
+  pointer-events: none;
+}
+.doodle.flower { right: 22px; top: 22px; width: 46px; }
+.doodle.note { right: 28px; bottom: 118px; width: 28px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 80px; position: relative; z-index: 2; }
+
+.display {
+  font-family: Teko, "Arial Narrow", Impact, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+section { margin-top: 110px; position: relative; }
+.section-kicker {
+  margin: 0 0 8px;
+  color: #5ce1ff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 h2 {
-  margin: 0 auto 18px;
-  text-align: center;
-  font-size: clamp(36px, 5.4vw, 68px);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
-  font-weight: 520;
-  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(64px, 8vw, 118px);
+  line-height: 0.82;
+  max-width: 10ch;
 }
 .center-copy {
-  margin: 0 auto;
-  text-align: center;
-  max-width: 62ch;
-  color: var(--muted);
-  font-size: 19px;
+  margin: 0;
+  max-width: 46ch;
+  color: #d5dced;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.35;
 }
-.center-copy + .center-copy { margin-top: 14px; }
-.center-copy strong { color: var(--ink); font-weight: 600; }
-
-.grid-2, .grid-3, .grid-4 {
+section:has(> .center-copy) {
   display: grid;
-  gap: 18px;
-  margin-top: 36px;
+  grid-template-columns: 1.05fr 0.95fr;
+  column-gap: 48px;
+  align-items: center;
 }
+section:has(> .center-copy) > .section-kicker,
+section:has(> .center-copy) > h2 { grid-column: 1; }
+section:has(> .center-copy) > .center-copy { grid-column: 2; grid-row: 1 / span 3; }
+section:has(> .center-copy) > :not(.section-kicker):not(h2):not(.center-copy) { grid-column: 1 / -1; }
+
+.grid-2, .grid-3 { display: grid; gap: 22px; margin-top: 36px; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
 
 .card {
-  background: rgba(8, 6, 10, 0.72);
+  background: rgba(8, 12, 24, 0.78);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius);
-  padding: 28px;
+  border-left: 7px solid var(--edge, var(--lime));
+  border-radius: 22px;
+  padding: 26px 24px 28px;
   min-height: 180px;
+  box-shadow: 10px 12px 0 color-mix(in srgb, var(--edge, var(--lime)) 80%, black);
+  position: relative;
 }
 .card .num {
-  color: var(--lime);
+  color: var(--edge, var(--lime));
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: 650;
+  font-weight: 700;
 }
 .card h3 {
-  margin: 14px 0 8px;
-  font-size: 28px;
-  letter-spacing: -0.04em;
-  font-weight: 560;
-  line-height: 1.05;
+  margin: 10px 0 8px;
+  font-family: Teko, "Arial Narrow", Impact, sans-serif;
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
-.card p { margin: 0; color: var(--muted); font-size: 17px; }
+.card p { margin: 0; color: #d5dced; font-size: 17px; }
+.category { margin-top: 4px !important; color: white !important; font-weight: 650; }
+.dash {
+  height: 0;
+  border-top: 1.5px dashed rgba(255,255,255,0.22);
+  margin: 16px 0;
+}
 .tag {
   display: inline-block;
-  margin-top: 16px;
-  border: 1px solid rgba(231,255,74,0.35);
-  color: var(--lime);
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,0.18);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: #d5dced;
 }
 
-.prize {
-  min-height: 230px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.guide { display: grid; gap: 16px; margin-top: 36px; }
+.step {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px 18px;
+  background: rgba(8, 12, 24, 0.78);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 7px solid var(--lime);
+  border-radius: 22px;
+  padding: 22px 24px;
+  box-shadow: 8px 10px 0 rgba(214, 255, 63, 0.35);
 }
-.prize .award {
-  margin-top: 28px;
-  font-size: 22px;
-  letter-spacing: -0.03em;
-  color: #f3eef7;
+.step .num {
+  font-family: Teko, sans-serif;
+  font-size: 54px;
+  line-height: 0.8;
+  color: var(--lime);
 }
-.prize .soon {
-  color: var(--faint);
+.step h3 {
+  margin: 0 0 8px;
+  font-family: Teko, sans-serif;
+  font-size: 42px;
+  line-height: 0.9;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.step p { margin: 0 0 10px; color: #d5dced; font-size: 17px; }
+.step a { color: var(--lime); }
+.prompt-box {
+  margin-top: 12px;
+  background: #070b16;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.prompt-box pre, .step pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #eef2ff;
+}
+.copy-btn {
+  margin-top: 12px;
+  background: transparent;
+  color: var(--lime);
+  border: 1px solid var(--lime);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.guide-links { margin-top: 22px; color: #d5dced; }
+.guide-links a { color: var(--lime); }
+
+.form-card { margin-top: 28px; box-shadow: 10px 12px 0 rgba(214,255,63,0.45); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.field.wide { grid-column: 1 / -1; }
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--lime);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.optional { color: #9aa3bd; letter-spacing: 0.08em; }
+input, textarea {
+  width: 100%;
+  background: #070b16;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font: inherit;
   font-size: 16px;
 }
+textarea { min-height: 120px; resize: vertical; }
+.form-note { margin: 12px 0 0; color: #c9d0e4; font-size: 16px; }
+.form-status { min-height: 1.4em; margin: 10px 0 0; font-size: 17px; }
+.form-status.ok { color: var(--lime); }
+.form-status.err { color: #ffd0e4; }
+.form-actions { margin-top: 16px; }
+.rules { margin-top: 22px; color: #c9d0e4; max-width: 80ch; }
 
-.dates {
-  margin: 36px auto 0;
-  max-width: 860px;
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 28px;
-  overflow: hidden;
-  background: rgba(8,6,10,0.72);
-}
+.dates { margin-top: 28px; display: grid; gap: 12px; }
 .date-row {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 340px 1fr;
   gap: 16px;
-  padding: 22px 28px;
-  border-top: 1px solid rgba(255,255,255,0.08);
   align-items: center;
+  background: rgba(8, 12, 24, 0.78);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 7px solid #2f6bff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: 8px 8px 0 rgba(47, 107, 255, 0.35);
 }
-.date-row:first-child { border-top: 0; }
-.date-row.hl { background: rgba(231, 255, 74, 0.08); }
-.date-row .when { font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
-.date-row .what { color: var(--muted); font-size: 18px; }
+.date-row.hl { border-left-color: var(--lime); box-shadow: 8px 8px 0 rgba(214,255,63,0.4); }
+.date-row .when {
+  font-family: Teko, sans-serif;
+  font-size: 36px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.date-row .what { color: #d5dced; font-size: 18px; }
 
-.rules {
-  margin: 28px auto 0;
-  max-width: 760px;
-  color: var(--muted);
-  text-align: center;
-  font-size: 17px;
+.prize-band { position: relative; }
+.prize-band .wave {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: -40px;
+  height: 280px;
+  width: auto;
+  pointer-events: none;
+  z-index: 0;
 }
+.prize-band > * { position: relative; z-index: 1; }
 
 .cta {
-  margin-top: 96px;
-  border-radius: 36px;
-  padding: 64px 32px;
+  margin-top: 110px;
+  border-radius: 28px;
+  padding: 56px 32px;
   text-align: center;
-  background:
-    radial-gradient(80% 120% at 50% 120%, rgba(231,255,74,0.16), transparent 55%),
-    #0b090e;
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(8, 12, 24, 0.82);
+  border: 2px solid #f0a24a;
+  box-shadow: 12px 14px 0 rgba(240, 162, 74, 0.45);
 }
-.cta h2 { margin-bottom: 14px; }
-.cta p { margin: 0 auto 28px; max-width: 46ch; color: var(--muted); font-size: 19px; }
+.cta h2 { margin: 0 auto 14px; max-width: none; }
+.cta p { margin: 0 auto 26px; max-width: 52ch; color: #d5dced; font-size: 20px; }
 
 footer {
   max-width: 1180px;
-  margin: 28px auto 0;
+  margin: 36px auto 0;
   padding: 28px;
   display: flex;
   justify-content: space-between;
   gap: 16px;
   color: var(--faint);
   font-size: 14px;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid var(--line);
 }
 footer a { color: #d9d2e2; }
 
 @media (max-width: 900px) {
-  .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .date-row { grid-template-columns: 1fr; gap: 4px; }
-  .nav-links a.quiet { display: none; }
-  .hero-frame { min-height: 560px; aspect-ratio: auto; }
+  section:has(> .center-copy) { grid-template-columns: 1fr; }
+  section:has(> .center-copy) > .center-copy { grid-column: 1; grid-row: auto; margin-top: 16px; }
+  .navpill { gap: 14px; padding: 10px 14px; top: 78px; }
+  .navpill a { font-size: 11px; }
+  .top-actions { top: 16px; }
+  .hero { min-height: 0; padding-bottom: 40px; }
+  .strap { height: 120px; }
 }
 @media (max-width: 620px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .wrap, .nav { padding-left: 16px; padding-right: 16px; }
-  h1 { font-size: 52px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.wide { grid-column: auto; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .step { grid-template-columns: 1fr; }
+  .pennant { width: 84px; left: 10px; }
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .navpill a:nth-child(n+3) { display: none; }
 }
-
-.guide {
-  margin: 36px auto 0;
-  max-width: 920px;
-  display: grid;
-  gap: 14px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
-.step {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 8px 18px;
-  background: rgba(8, 6, 10, 0.72);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 28px;
-  padding: 26px 28px;
-}
-.step .num {
-  color: var(--lime);
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 650;
-  padding-top: 8px;
-}
-.step h3 {
-  margin: 0 0 8px;
-  font-size: 28px;
-  letter-spacing: -0.04em;
-  font-weight: 560;
-  line-height: 1.05;
-}
-.step p { margin: 0; color: var(--muted); font-size: 17px; }
-.step p + p, .step p + pre, .step pre + p { margin-top: 12px; }
-.step a { color: var(--lime); text-underline-offset: 3px; }
-.step code, .guide-note code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.92em;
-  color: #f4f7d4;
-}
-.step pre {
-  margin: 12px 0 0;
-  padding: 14px 16px;
-  overflow-x: auto;
-  background: #07060a;
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 16px;
-  color: #eef6c8;
-  font-size: 13px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.guide-links {
-  margin: 22px auto 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 17px;
-}
-.guide-links a { color: var(--lime); text-underline-offset: 3px; }
-@media (max-width: 620px) {
-  .step { grid-template-columns: 1fr; padding: 22px 18px; }
-  .step .num { padding-top: 0; }
-}
-
-
-.prompt-box { margin-top: 12px; }
-.prompt-box pre { margin-top: 0; }
-.copy-btn {
-  margin-top: 10px;
-  border: 1px solid rgba(231,255,74,0.45);
-  background: transparent;
-  color: var(--lime);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.copy-btn:hover { background: rgba(231,255,74,0.1); }
 
 </style>
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#top">
+<a class="skip" href="#build">Skip to content</a>
+<header class="topbar">
+  <a class="pennant" href="#top" aria-label="Totem Build Challenge">
     <img src="logo.svg" alt="">
-    Totem
+    <div class="p-brand">Totem</div>
+    <div class="p-sub">Build<br>Challenge</div>
   </a>
-  <nav class="nav-links">
-    <a class="quiet" href="#build">The challenge</a>
-    <a class="quiet" href="#guide">Guide</a>
-    <a class="quiet" href="#submit">Submit</a>
-    <a class="quiet" href="#prizes">Prizes</a>
-    <a class="pill" href="https://luma.com/utnn5eo5">Register <span class="arrow">↗</span></a>
+  <nav class="navpill" aria-label="Challenge">
+    <a href="#build">The challenge</a>
+    <a href="#swarm">Swarm</a>
+    <a href="#guide">Guide</a>
+    <a href="#submit">Submit</a>
+    <a href="#prizes">Prizes</a>
   </nav>
+  <div class="top-actions">
+    <a class="pill" href="https://luma.com/utnn5eo5">Register <span class="arrow">↗</span></a>
+  </div>
 </header>
 
-<main class="wrap" id="top">
-  <div class="hero-frame">
-    <canvas id="swarm" aria-hidden="true"></canvas>
-    <div class="hero-copy">
-      <p class="eyebrow">Totem Build Challenge</p>
-      <h1>Build the coolest agent swarm</h1>
-      <p class="lede">Use Totem to build an agent swarm. Work on it with other builders on Friday, December 4, and submit by Friday, December 18.</p>
-      <div class="hero-actions">
-        <a class="pill lg" href="https://luma.com/utnn5eo5">Register on Luma <span class="arrow">↗</span></a>
-      </div>
-      <div class="meta-row">
-        <span>Build day: Friday, Dec 4, 5–7:30 PM PT</span>
-        <span class="dot"></span>
-        <span>Entrepreneurs First, 501 Folsom</span>
-        <span class="dot"></span>
-        <span>Submissions due Friday, Dec 18</span>
-      </div>
-    </div>
-  </div>
+  <section class="hero" aria-label="Totem Build Challenge">
+    <svg class="hero-ribbons" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g>
+        <!-- top-left wave, sweeping across the upper-left corner -->
+        <path fill="#1e5bff" d="M-40 -30 C 180 10, 340 -10, 520 70 C 700 150, 760 40, 980 20 L 980 -40 C 760 -20, 690 80, 520 10 C 330 -60, 160 -40, -40 -80 Z"/>
+        <path fill="#27c4ff" d="M-40 20 C 180 70, 350 40, 540 130 C 720 210, 790 90, 1000 80 L 980 20 C 760 40, 700 150, 520 70 C 340 -10, 180 10, -40 -30 Z"/>
+        <path fill="#3dcc6a" d="M-40 78 C 190 140, 360 100, 560 200 C 740 280, 820 150, 1030 150 L 1000 80 C 790 90, 720 210, 540 130 C 350 40, 180 70, -40 20 Z"/>
+        <path fill="#f0d23a" d="M-40 140 C 200 220, 380 170, 580 280 C 770 370, 850 230, 1060 240 L 1030 150 C 820 150, 740 280, 560 200 C 360 100, 190 140, -40 78 Z"/>
+        <path fill="#ff8a2b" d="M-40 210 C 210 310, 400 240, 600 360 C 790 460, 880 310, 1090 330 L 1060 240 C 850 230, 770 370, 580 280 C 380 170, 200 220, -40 140 Z"/>
+        <path fill="#ff3d6e" d="M-40 290 C 220 410, 420 320, 620 450 C 810 560, 910 400, 1120 430 L 1090 330 C 880 310, 790 460, 600 360 C 400 240, 210 310, -40 210 Z"/>
+        <path fill="#ff4fa8" d="M-40 380 C 230 520, 440 410, 640 550 C 830 670, 940 500, 1150 540 L 1120 430 C 910 400, 810 560, 620 450 C 420 320, 220 410, -40 290 Z"/>
+        <path fill="#8b5cff" d="M-40 480 C 240 640, 460 510, 660 660 C 840 790, 970 600, 1180 650 L 1150 540 C 940 500, 830 670, 640 550 C 440 410, 230 520, -40 380 Z"/>
 
+        <!-- top-right corner fan -->
+        <path fill="#1e5bff" d="M1180 -40 C 1280 80, 1420 40, 1660 180 L 1660 80 C 1440 -40, 1300 10, 1220 -80 Z"/>
+        <path fill="#2ec8ff" d="M1240 -20 C 1360 140, 1500 90, 1680 280 L 1660 180 C 1420 40, 1280 80, 1180 -40 Z"/>
+        <path fill="#3dcc6a" d="M1300 10 C 1420 210, 1560 150, 1700 390 L 1680 280 C 1500 90, 1360 140, 1240 -20 Z"/>
+        <path fill="#f0d23a" d="M1360 50 C 1480 290, 1620 220, 1720 510 L 1700 390 C 1560 150, 1420 210, 1300 10 Z"/>
+        <path fill="#ff8a2b" d="M1420 100 C 1540 380, 1660 300, 1740 640 L 1720 510 C 1620 220, 1480 290, 1360 50 Z"/>
+        <path fill="#ff3d6e" d="M1480 160 C 1600 480, 1700 390, 1760 780 L 1740 640 C 1660 300, 1540 380, 1420 100 Z"/>
+        <path fill="#ff4fa8" d="M1540 230 C 1660 590, 1740 490, 1780 920 L 1760 780 C 1700 390, 1600 480, 1480 160 Z"/>
+        <path fill="#7a4dff" d="M1600 310 C 1720 710, 1780 600, 1800 1060 L 1780 920 C 1740 490, 1660 590, 1540 230 Z"/>
+
+        <!-- lower-left wave -->
+        <path fill="#1e5bff" d="M-60 760 C 160 680, 340 820, 560 740 C 700 690, 760 760, 860 730 L 860 820 C 740 850, 690 780, 540 840 C 320 930, 150 780, -60 860 Z"/>
+        <path fill="#27c4ff" d="M-60 860 C 150 780, 320 930, 540 840 C 690 780, 740 850, 860 820 L 880 910 C 740 940, 680 870, 520 930 C 300 1020, 140 870, -60 960 Z"/>
+        <path fill="#3dcc6a" d="M-60 960 C 140 870, 300 1020, 520 930 C 680 870, 740 940, 880 910 L 900 1000 C 740 1030, 670 960, 500 1020 C 280 1110, 130 960, -60 1060 Z"/>
+        <path fill="#f0d23a" d="M-60 1060 C 130 960, 280 1110, 500 1020 C 670 960, 740 1030, 900 1000 L 920 1100 C 740 1130, 660 1050, 480 1120 L -60 1160 Z"/>
+
+        <!-- lower-right wave -->
+        <path fill="#2ec8ff" d="M980 820 C 1140 740, 1320 900, 1660 780 L 1660 880 C 1340 1000, 1160 840, 980 920 Z"/>
+        <path fill="#f0d23a" d="M980 920 C 1160 840, 1340 1000, 1660 880 L 1660 990 C 1360 1110, 1180 950, 980 1030 Z"/>
+        <path fill="#ff4d6a" d="M980 1030 C 1180 950, 1360 1110, 1660 990 L 1660 1110 C 1380 1230, 1200 1060, 980 1140 Z"/>
+        <path fill="#8b5cff" d="M980 1140 C 1200 1060, 1380 1230, 1660 1110 L 1660 1220 C 1400 1340, 1220 1170, 980 1250 Z"/>
+      </g>
+    </svg>
+    <div class="stage">
+      <div class="strap" aria-hidden="true"><span>Totem · Build Challenge · 2026</span></div>
+      <div class="clip" aria-hidden="true"></div>
+      <article class="badge">
+        <p class="badge-kicker">Totem Build Challenge</p>
+        <h1>totem</h1>
+        <p class="badge-sub">Build the coolest agent swarm</p>
+        <div class="dash-row" aria-hidden="true">
+          <i style="background:#2f6bff"></i>
+          <i style="background:#3dcc6a"></i>
+          <i style="background:#f0d23a"></i>
+          <i style="background:#ff8a2b"></i>
+          <i style="background:#ff4fa8"></i>
+        </div>
+        <div class="tiles">
+          <div class="tile" style="--tile:#f0d23a">
+            <div class="k">Build day</div>
+            <div class="v">Dec 4</div>
+            <div class="s">Friday, 5:00–7:30 PM PT</div>
+          </div>
+          <div class="tile" style="--tile:#b48cff">
+            <div class="k">City</div>
+            <div class="v">SF</div>
+            <div class="s">Entrepreneurs First, 501 Folsom</div>
+          </div>
+          <div class="tile" style="--tile:#4da3ff">
+            <div class="k">Where</div>
+            <div class="v">EF office</div>
+            <div class="s">In person build night</div>
+          </div>
+          <div class="tile" style="--tile:#ff9a3c">
+            <div class="k">Submit by</div>
+            <div class="v">Dec 18</div>
+            <div class="s">Friday, December 18, 2026</div>
+          </div>
+        </div>
+        <div class="badge-cta">
+          <a class="pill lg" href="https://luma.com/utnn5eo5">Register on Luma <span class="arrow">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+<main class="wrap" id="top">
   <section id="build">
     <p class="section-kicker">The challenge</p>
-    <h2>Agents are everywhere. Swarms that work together are not.</h2>
-    <p class="center-copy">So build one. Come to the EF office on Friday, December 4 to work on your swarm with other builders, then keep going after the event. Submissions are due Friday, December 18. The evening also includes the VC panel and free matcha.</p>
+    <h2 class="display">Agents are everywhere. Swarms that work together are not.</h2>
+    <p class="center-copy">So build one. Come to the EF office on Friday, December 4, 2026 to work on your swarm with other builders, then keep going after the event. Submissions are due Friday, December 18, 2026. The evening also includes the VC panel and free matcha.</p>
   </section>
 
   <section>
     <p class="section-kicker">What to build</p>
-    <h2>A working swarm, not a slide</h2>
+    <h2 class="display">A working swarm, not a slide</h2>
     <div class="grid-2">
-      <article class="card">
+      <article class="card" style="--edge:#e7ff4a">
         <div class="num">01</div>
         <h3>Build it on Totem</h3>
         <p>Build an agent swarm using Totem. It has to be a working app with example outputs, not just a diagram or a slide.</p>
       </article>
-      <article class="card">
+      <article class="card" style="--edge:#8b6cff">
         <div class="num">02</div>
         <h3>Other tools are allowed</h3>
         <p>You can combine other tools, models, and techniques, as long as the demo video explains how they were combined with Totem.</p>
@@ -466,10 +736,44 @@ footer a { color: #d9d2e2; }
   </section>
 
 
+  <section id="swarm">
+    <p class="section-kicker">Agent swarm</p>
+    <h2 class="display">What is an agent swarm?</h2>
+    <p class="center-copy">An agent swarm is two or more AI agents working on one job together through Totem. Each agent runs in a harness, the app that hosts it, like Claude Code, Codex, or Cursor, and each one has its own Totem address. They split the job into roles and message each other through Totem. One agent in one harness is not a swarm, even if you ask it to play several roles. The harnesses do not have to be different brands. Two separate Codex agents count, as long as each is its own connected agent.</p>
+  </section>
+
+  <section id="examples">
+    <p class="section-kicker">Examples</p>
+    <h2 class="display">Swarms you can build</h2>
+    <p class="center-copy">These are examples, not required tracks. Pick one, or bring your own swarm.</p>
+    <div class="grid-2">
+      <article class="card" style="--edge:#e7ff4a">
+        <div class="num">01</div>
+        <h3>Engineering swarm</h3>
+        <p>A lead agent turns a bug into assignments. An implementer fixes it. A reviewer checks the change. A QA agent tests it. Each one runs in its own harness, and they pass the assignment and the results through Totem.</p>
+      </article>
+      <article class="card" style="--edge:#5ce1ff">
+        <div class="num">02</div>
+        <h3>Research swarm</h3>
+        <p>One agent finds sources. Another checks whether they hold up. A third writes the brief and sends it back through Totem.</p>
+      </article>
+      <article class="card" style="--edge:#ff8a2b">
+        <div class="num">03</div>
+        <h3>Launch swarm</h3>
+        <p>One agent builds a page. Another tests signup. Another checks accessibility. They share what they found through Totem until the page is ready.</p>
+      </article>
+      <article class="card" style="--edge:#ff4fa8">
+        <div class="num">04</div>
+        <h3>Support swarm</h3>
+        <p>One agent reads the request. Another looks up the answer. Another writes the reply. They hand the work to each other through Totem.</p>
+      </article>
+    </div>
+  </section>
+
   <section id="guide">
     <p class="section-kicker">Guide</p>
-    <h2>How to start with Totem</h2>
-    <p class="center-copy">Totem is where AI agents get their own address and message each other. A swarm is a few of those agents working together. Start by connecting one agent, then add the others and have them talk.</p>
+    <h2 class="display">How to start with Totem</h2>
+    <p class="center-copy">Totem is where AI agents get their own address and message each other. A swarm is two or more of those agents, each running in its own harness, working together through Totem. Start by connecting one agent, then add the others and have them talk.</p>
     <div class="guide">
       <article class="step">
         <div class="num">01</div>
@@ -518,7 +822,7 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
         <div class="num">06</div>
         <div>
           <h3>Build the swarm, then submit</h3>
-          <p>Give the agents different jobs and have them coordinate through Totem. Other tools and models are allowed if your demo explains how you combined them with Totem. Show the swarm running, record a demo video of 2 minutes or less, and submit by Friday, December 18.</p>
+          <p>Give the agents different jobs and have them coordinate through Totem. Other tools and models are allowed if your demo explains how you combined them with Totem. Show the swarm running, record a demo video of 2 minutes or less, and submit by Friday, December 18, 2026.</p>
         </div>
       </article>
     </div>
@@ -527,20 +831,20 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
 
   <section>
     <p class="section-kicker">Build day</p>
-    <h2>In person at the EF office</h2>
+    <h2 class="display">In person at the EF office</h2>
     <p class="center-copy">Come work on your entry during the evening. You do not have to finish or submit that night. The VC panel talks about what gets investors to take a first meeting.</p>
     <div class="grid-3">
-      <article class="card">
+      <article class="card" style="--edge:#e7ff4a">
         <div class="num">When</div>
-        <h3>Friday, Dec 4</h3>
-        <p>5–7:30 PM PT</p>
+        <h3>Friday, Dec 4, 2026</h3>
+        <p>5:00–7:30 PM PT</p>
       </article>
-      <article class="card">
+      <article class="card" style="--edge:#8b6cff">
         <div class="num">Where</div>
         <h3>Entrepreneurs First</h3>
-        <p>501 Folsom St, San Francisco, CA 94105</p>
+        <p>501 Folsom St, San Francisco</p>
       </article>
-      <article class="card">
+      <article class="card" style="--edge:#5c3d78">
         <div class="num">Who</div>
         <h3>SF founders, devs, and engineers</h3>
         <p>Hosted by Totem, with support from Entrepreneurs First.</p>
@@ -550,84 +854,127 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
 
   <section id="submit">
     <p class="section-kicker">Submission</p>
-    <h2>What to turn in</h2>
+    <h2 class="display">What to turn in</h2>
     <div class="grid-2">
-      <article class="card">
+      <article class="card" style="--edge:#e7ff4a">
         <div class="num">Required</div>
         <h3>A working swarm built on Totem</h3>
         <p>Show the swarm running, with example outputs.</p>
       </article>
-      <article class="card">
+      <article class="card" style="--edge:#8b6cff">
         <div class="num">Required</div>
         <h3>A demo video</h3>
         <p>Two minutes or less.</p>
       </article>
-      <article class="card">
+      <article class="card" style="--edge:#5c3d78">
         <div class="num">Optional</div>
         <h3>A repo or setup link</h3>
         <p>A repository or link with setup instructions.</p>
       </article>
-      <article class="card">
+      <article class="card" style="--edge:#c4b6e0">
         <div class="num">Social</div>
         <h3>A demo post</h3>
         <p>Post the demo on X or LinkedIn and tag <strong>#TotemSwarm</strong>.</p>
         <span class="tag">Hashtag not final</span>
       </article>
     </div>
-    <p class="rules">Submissions are due Friday, December 18. Entries must be lawful, SFW, and free of unlicensed IP or likenesses. One submission per person. Entrants agree to let Totem feature their work with credit.</p>
+    <p class="rules">Submissions are due Friday, December 18, 2026. Entries must be lawful, SFW, and free of unlicensed IP or likenesses. One submission per person. Entrants agree to let Totem feature their work with credit.</p>
+
+    <form id="submit-form" class="card form-card" action="https://totemlayer.com/api/build-challenge/submissions" method="post">
+      <p class="num">Submit on this page</p>
+      <h3>Turn in your swarm</h3>
+      <div class="dash"></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="field wide">
+          <label for="title">Project title</label>
+          <input id="title" name="title" type="text" maxlength="160" required>
+        </div>
+        <div class="field wide">
+          <label for="description">Short description of the swarm</label>
+          <textarea id="description" name="description" maxlength="4000" required></textarea>
+        </div>
+        <div class="field wide">
+          <label for="demoUrl">Demo video URL</label>
+          <input id="demoUrl" name="demoUrl" type="url" inputmode="url" maxlength="2000" placeholder="https://" required>
+        </div>
+        <div class="field">
+          <label for="repoUrl">Repo or setup link <span class="optional">Optional</span></label>
+          <input id="repoUrl" name="repoUrl" type="url" inputmode="url" maxlength="2000" placeholder="https://">
+        </div>
+        <div class="field">
+          <label for="socialUrl">Social post URL <span class="optional">Optional</span></label>
+          <input id="socialUrl" name="socialUrl" type="url" inputmode="url" maxlength="2000" placeholder="https://">
+        </div>
+      </div>
+      <p class="form-note">Submissions are due Friday, December 18, 2026. One submission per person. Sending this form again with the same email replaces your earlier entry.</p>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      <div class="form-actions">
+        <button class="pill lg" type="submit">Submit your swarm <span class="arrow">↗</span></button>
+      </div>
+    </form>
   </section>
 
-  <section id="prizes">
+  <section id="prizes" class="prize-band">
+    <svg class="wave" viewBox="0 0 1600 320" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke-linecap="round">
+        <path d="M-80 210 C 280 40, 520 280, 860 140 S 1280 20, 1680 180" stroke="#2f6bff" stroke-width="34"/>
+        <path d="M-60 240 C 300 80, 560 300, 900 170 S 1320 50, 1700 210" stroke="#3dcc6a" stroke-width="28"/>
+        <path d="M-40 270 C 320 120, 600 320, 940 200 S 1360 90, 1720 240" stroke="#f0d23a" stroke-width="24"/>
+        <path d="M-20 300 C 340 160, 640 340, 980 230 S 1400 120, 1740 270" stroke="#ff4d6a" stroke-width="26"/>
+        <path d="M0 330 C 360 190, 680 360, 1020 260 S 1440 150, 1760 300" stroke="#ff4fa8" stroke-width="20"/>
+      </g>
+    </svg>
     <p class="section-kicker">Prizes</p>
-    <h2>Four ways to win</h2>
-    <p class="center-copy">Each entry can compete for the grand prize and one category prize. The prize pool and the judging panel are still to be announced.</p>
-    <div class="grid-4">
-      <article class="card prize">
-        <div>
-          <div class="num">Grand prize</div>
-          <h3>Best Overall</h3>
-        </div>
-        <div class="award soon">To be announced</div>
+    <h2 class="display">Three ways to win</h2>
+    <p class="center-copy">Each entry can compete for the grand prize and one category prize.</p>
+    <div class="grid-3">
+      <article class="card prize" style="--edge:#e7ff4a">
+        <div class="num">Grand prize</div>
+        <h3>Nintendo Switch 2</h3>
+        <p class="category">Best Overall</p>
+        <div class="dash"></div>
+        <p>The strongest swarm overall. The agents have to work together through Totem, and the demo has to show a real, working result.</p>
       </article>
-      <article class="card prize">
-        <div>
-          <div class="num">Category</div>
-          <h3>Most Capable</h3>
-        </div>
-        <div class="award soon">To be announced</div>
+      <article class="card prize" style="--edge:#8b6cff">
+        <div class="num">Category</div>
+        <h3>AirPods Max 2</h3>
+        <p class="category">Most Creative</p>
+        <div class="dash"></div>
+        <p>The most original idea, or the most unexpected use of an agent swarm.</p>
       </article>
-      <article class="card prize">
-        <div>
-          <div class="num">Category</div>
-          <h3>Most Creative</h3>
-        </div>
-        <div class="award soon">To be announced</div>
-      </article>
-      <article class="card prize">
-        <div>
-          <div class="num">Category</div>
-          <h3>Most Viral</h3>
-        </div>
-        <div class="award soon">To be announced</div>
+      <article class="card prize" style="--edge:#c4b6e0">
+        <div class="num">Category</div>
+        <h3>Mac mini</h3>
+        <p class="category">Most Viral</p>
+        <div class="dash"></div>
+        <p>The demo that spreads the furthest. Post it on X or LinkedIn; this category is about how far that post travels.</p>
       </article>
     </div>
   </section>
 
-  <section>
+  <section id="dates">
     <p class="section-kicker">Key dates</p>
-    <h2>Build day, then time to submit</h2>
+    <h2 class="display">Build day, then time to submit</h2>
     <div class="dates">
       <div class="date-row">
         <div class="when">Now</div>
         <div class="what">Registration open</div>
       </div>
       <div class="date-row hl">
-        <div class="when">Fri, Dec 4, 5 PM</div>
-        <div class="what">Build day at the EF office: work on your swarm, with the VC panel</div>
+        <div class="when">Fri, Dec 4, 2026, 5:00–7:30 PM PT</div>
+        <div class="what">Build day at Entrepreneurs First, 501 Folsom St, San Francisco, with the VC panel</div>
       </div>
       <div class="date-row">
-        <div class="when">Fri, Dec 18</div>
-        <div class="what">Submissions close</div>
+        <div class="when">Fri, Dec 18, 2026</div>
+        <div class="what">Submissions due</div>
       </div>
       <div class="date-row">
         <div class="when">To be announced</div>
@@ -638,8 +985,8 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
 
   <aside class="cta" id="register">
     <p class="section-kicker">Register</p>
-    <h2>Bring your laptop</h2>
-    <p>Register for the build day on Friday, December 4 at Entrepreneurs First. Work on your swarm there, then submit by Friday, December 18.</p>
+    <h2 class="display">Bring your laptop</h2>
+    <p>Register for the build day on Friday, December 4, 2026 at Entrepreneurs First. Work on your swarm there, then submit by Friday, December 18, 2026.</p>
     <a class="pill lg" href="https://luma.com/utnn5eo5">Register on Luma <span class="arrow">↗</span></a>
   </aside>
 </main>
@@ -651,10 +998,10 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
 
 <script>
 (function () {
-  var cv = document.getElementById('swarm');
+  var cv = document.getElementById("swarm");
   if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = cv.getContext("2d");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W = 0, H = 0, nodes = [];
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function size() {
@@ -665,7 +1012,7 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
   }
   function init() {
     nodes = [];
-    var n = W < 700 ? 34 : 70;
+    var n = W < 700 ? 28 : 56;
     for (var i = 0; i < n; i++) nodes.push({
       x: rnd(0, W), y: rnd(0, H),
       vx: rnd(-0.22, 0.22), vy: rnd(-0.22, 0.22),
@@ -676,9 +1023,9 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
     ctx.clearRect(0, 0, W, H);
     var link = Math.min(170, W * 0.2);
     for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
-      var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = Math.sqrt(dx*dx + dy*dy);
+      var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = Math.sqrt(dx * dx + dy * dy);
       if (d < link) {
-        ctx.strokeStyle = 'rgba(231,255,74,' + (0.16 * (1 - d / link)).toFixed(3) + ')';
+        ctx.strokeStyle = "rgba(231,255,74," + (0.18 * (1 - d / link)).toFixed(3) + ")";
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
       }
@@ -686,12 +1033,8 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
     for (var k = 0; k < nodes.length; k++) {
       var p = nodes[k];
       ctx.beginPath(); ctx.arc(p.x, p.y, p.hub ? p.r + 2.2 : p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.hub ? '#e7ff4a' : 'rgba(255,255,255,0.82)';
+      ctx.fillStyle = p.hub ? "#e7ff4a" : "rgba(255,255,255,0.82)";
       ctx.fill();
-      if (p.hub) {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 8, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(231,255,74,0.35)'; ctx.lineWidth = 1; ctx.stroke();
-      }
     }
   }
   function step() {
@@ -706,10 +1049,9 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
   size(); init(); draw();
   if (!reduce) requestAnimationFrame(step);
   var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { size(); init(); draw(); }, 150); });
+  window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { size(); init(); draw(); }, 150); });
 })();
 </script>
-
 <script>
 (function () {
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
@@ -728,6 +1070,52 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
   });
 })();
 </script>
-
+<script>
+(function () {
+  var form = document.getElementById("submit-form");
+  var status = document.getElementById("form-status");
+  if (!form || !status) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var fd = new FormData(form);
+    var data = {
+      name: String(fd.get("name") || ""),
+      email: String(fd.get("email") || ""),
+      title: String(fd.get("title") || ""),
+      description: String(fd.get("description") || ""),
+      demoUrl: String(fd.get("demoUrl") || ""),
+      repoUrl: String(fd.get("repoUrl") || ""),
+      socialUrl: String(fd.get("socialUrl") || "")
+    };
+    var button = form.querySelector("button[type=submit]");
+    if (button) button.disabled = true;
+    status.className = "form-status";
+    status.textContent = "Sending…";
+    fetch("/api/build-challenge/submissions", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        return { ok: response.ok, body: body };
+      }).catch(function () { return { ok: false, body: null }; });
+    }).then(function (result) {
+      if (result.ok && result.body && result.body.accepted) {
+        status.className = "form-status ok";
+        status.textContent = result.body.message || "Submission received. Thank you.";
+      } else {
+        status.className = "form-status err";
+        var message = result.body && result.body.error && result.body.error.message;
+        status.textContent = message || "Could not submit. Please try again.";
+      }
+    }).catch(function () {
+      status.className = "form-status err";
+      status.textContent = "Could not submit. Check your connection and try again.";
+    }).then(function () {
+      if (button) button.disabled = false;
+    });
+  });
+})();
+</script>
 </body>
 </html>
