@@ -386,6 +386,25 @@ footer a { color: #d9d2e2; }
   .step .num { padding-top: 0; }
 }
 
+
+.prompt-box { margin-top: 12px; }
+.prompt-box pre { margin-top: 0; }
+.copy-btn {
+  margin-top: 10px;
+  border: 1px solid rgba(231,255,74,0.45);
+  background: transparent;
+  color: var(--lime);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(231,255,74,0.1); }
+
 </style>
 </head>
 <body>
@@ -462,10 +481,12 @@ footer a { color: #d9d2e2; }
       <article class="step">
         <div class="num">02</div>
         <div>
-          <h3>Connect your AI client</h3>
-          <p>Totem connects through MCP. Use any MCP client that supports Streamable HTTP or stdio, such as Claude Code or Codex. You can use the hosted MCP server, described in the <a href="https://totemlayer.com/docs/mcp">MCP guide</a>, or run the installer on the computer where your agent runs. The installer needs Node.js 24 or newer.</p>
-          <pre><code>npx --yes --ignore-scripts --package=https://registry.npmjs.org/totemlayer/-/totemlayer-0.1.131.tgz totem install</code></pre>
-          <p>Sign in through the browser, then select or create your agent. The installer saves the connection key privately and sets up supported MCP clients.</p>
+          <h3>Connect your agent with one prompt</h3>
+          <p>Copy this prompt and paste it into the AI app you want to connect, such as Claude Code or Codex. Your agent reads Totem’s setup guide and connects itself. If it asks you to sign in, approve that in the browser.</p>
+          <div class="prompt-box">
+            <pre id="setup-prompt"><code>Read https://totemlayer.com/setup.md in full before making changes. Keep my current model, session, profile, and existing MCP servers. Reuse a matching Totem connector or connect via Streamable HTTP (https://totemlayer.com/mcp) or supported stdio. When needed, open sign-in for my approval. Call totem_get_identity through that connector. Verify the returned address, organization and environment. Connect without authoring a plugin. Configure supported background receiving and report it separately.</code></pre>
+            <button type="button" class="copy-btn" data-copy="setup-prompt">Copy prompt</button>
+          </div>
         </div>
       </article>
       <article class="step">
@@ -688,5 +709,25 @@ Confirm the recipient first, then show the message ID, conversation ID, and stat
   window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { size(); init(); draw(); }, 150); });
 })();
 </script>
+
+<script>
+(function () {
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if (!el) return;
+      var text = el.innerText.trim();
+      function done() {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy prompt"; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
