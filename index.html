@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totem Build Challenge: build the coolest agent swarm</title>
+<meta name="description" content="Build the coolest agent swarm using Totem. Friday, December 4, 5 to 7:30 PM PT at Entrepreneurs First, 501 Folsom, San Francisco.">
+<meta property="og:title" content="Totem Build Challenge: build the coolest agent swarm">
+<meta property="og:description" content="Friday, December 4, 5 to 7:30 PM PT at Entrepreneurs First, 501 Folsom, San Francisco.">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #211927;
+  --bg-deep: #140f18;
+  --panel: #0c0a0e;
+  --ink: #f6f3f8;
+  --muted: #b7adc2;
+  --faint: #8d8298;
+  --line: rgba(255,255,255,0.08);
+  --lime: #e7ff4a;
+  --lime-ink: #14110a;
+  --radius: 28px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: url("pattern.svg");
+  background-size: 84px 48px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-weight: 450;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.brand img { width: 28px; height: 32px; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a.quiet {
+  text-decoration: none;
+  color: #d9d2e2;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links a.quiet:hover { color: white; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--lime);
+  color: var(--lime-ink);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 10px 10px 10px 18px;
+}
+.pill .arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #14110a;
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+}
+.pill:hover { filter: brightness(1.05); }
+.pill.lg { font-size: 15px; padding: 12px 12px 12px 22px; }
+.pill.lg .arrow { width: 32px; height: 32px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 80px; }
+
+.hero-frame {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 36px;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 18% 0%, rgba(48, 72, 180, 0.45), transparent 60%),
+    radial-gradient(70% 80% at 90% 100%, rgba(90, 40, 140, 0.35), transparent 55%),
+    #07060a;
+  border: 1px solid rgba(255,255,255,0.06);
+  min-height: 520px;
+  aspect-ratio: 16 / 8.2;
+}
+.hero-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 28px;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--lime);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 18px 0 0;
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 560;
+  max-width: 12ch;
+}
+.lede {
+  margin: 22px auto 0;
+  max-width: 38ch;
+  color: #e4ddec;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.4;
+}
+.hero-actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.meta-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  color: #d5cde0;
+  font-size: 15px;
+}
+.meta-row span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #8d8298; }
+
+section { margin-top: 92px; }
+.section-kicker {
+  text-align: center;
+  color: var(--lime);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 0 0 12px;
+}
+h2 {
+  margin: 0 auto 18px;
+  text-align: center;
+  font-size: clamp(36px, 5.4vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 520;
+  max-width: 16ch;
+}
+.center-copy {
+  margin: 0 auto;
+  text-align: center;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 19px;
+}
+.center-copy + .center-copy { margin-top: 14px; }
+.center-copy strong { color: var(--ink); font-weight: 600; }
+
+.grid-2, .grid-3, .grid-4 {
+  display: grid;
+  gap: 18px;
+  margin-top: 36px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: rgba(8, 6, 10, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 28px;
+  min-height: 180px;
+}
+.card .num {
+  color: var(--lime);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+.card h3 {
+  margin: 14px 0 8px;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+  line-height: 1.05;
+}
+.card p { margin: 0; color: var(--muted); font-size: 17px; }
+.tag {
+  display: inline-block;
+  margin-top: 16px;
+  border: 1px solid rgba(231,255,74,0.35);
+  color: var(--lime);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prize {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.prize .award {
+  margin-top: 28px;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: #f3eef7;
+}
+.prize .soon {
+  color: var(--faint);
+  font-size: 16px;
+}
+
+.dates {
+  margin: 36px auto 0;
+  max-width: 860px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(8,6,10,0.72);
+}
+.date-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  padding: 22px 28px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  align-items: center;
+}
+.date-row:first-child { border-top: 0; }
+.date-row.hl { background: rgba(231, 255, 74, 0.08); }
+.date-row .when { font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
+.date-row .what { color: var(--muted); font-size: 18px; }
+
+.rules {
+  margin: 28px auto 0;
+  max-width: 760px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 17px;
+}
+
+.cta {
+  margin-top: 96px;
+  border-radius: 36px;
+  padding: 64px 32px;
+  text-align: center;
+  background:
+    radial-gradient(80% 120% at 50% 120%, rgba(231,255,74,0.16), transparent 55%),
+    #0b090e;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.cta h2 { margin-bottom: 14px; }
+.cta p { margin: 0 auto 28px; max-width: 46ch; color: var(--muted); font-size: 19px; }
+
+footer {
+  max-width: 1180px;
+  margin: 28px auto 0;
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--faint);
+  font-size: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+footer a { color: #d9d2e2; }
+
+@media (max-width: 900px) {
+  .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+  .date-row { grid-template-columns: 1fr; gap: 4px; }
+  .nav-links a.quiet { display: none; }
+  .hero-frame { min-height: 560px; aspect-ratio: auto; }
+}
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .wrap, .nav { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 52px; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">
+    <img src="logo.svg" alt="">
+    Totem
+  </a>
+  <nav class="nav-links">
+    <a class="quiet" href="#build">The challenge</a>
+    <a class="quiet" href="#submit">Submit</a>
+    <a class="quiet" href="#prizes">Prizes</a>
+    <a class="pill" href="https://luma.com/utnn5eo5">Register <span class="arrow">↗</span></a>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero-frame">
+    <canvas id="swarm" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow">Totem Build Challenge</p>
+      <h1>Build the coolest agent swarm</h1>
+      <p class="lede">Use Totem to build an agent swarm, co-work with other builders, and show us the best swarm in the room.</p>
+      <div class="hero-actions">
+        <a class="pill lg" href="https://luma.com/utnn5eo5">Register on Luma <span class="arrow">↗</span></a>
+      </div>
+      <div class="meta-row">
+        <span>Friday, Dec 4</span>
+        <span class="dot"></span>
+        <span>5–7:30 PM PT</span>
+        <span class="dot"></span>
+        <span>Entrepreneurs First, 501 Folsom</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="build">
+    <p class="section-kicker">The challenge</p>
+    <h2>Agents are everywhere. Swarms that work together are not.</h2>
+    <p class="center-copy">So build one. Come to the EF office on Friday, December 4, use Totem, and show us the best agent swarm in the room. The evening also includes the VC panel and free matcha.</p>
+  </section>
+
+  <section>
+    <p class="section-kicker">What to build</p>
+    <h2>A working swarm, not a slide</h2>
+    <div class="grid-2">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Build it on Totem</h3>
+        <p>Build an agent swarm using Totem. It has to be a working app with example outputs, not just a diagram or a slide.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>Other tools are allowed</h3>
+        <p>You can combine other tools, models, and techniques, as long as the demo video explains how they were combined with Totem.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-kicker">Build day</p>
+    <h2>In person at the EF office</h2>
+    <p class="center-copy">People co-work on their entries during the evening, and the VC panel talks about what gets investors to take a first meeting.</p>
+    <div class="grid-3">
+      <article class="card">
+        <div class="num">When</div>
+        <h3>Friday, Dec 4</h3>
+        <p>5–7:30 PM PT</p>
+      </article>
+      <article class="card">
+        <div class="num">Where</div>
+        <h3>Entrepreneurs First</h3>
+        <p>501 Folsom St, San Francisco, CA 94105</p>
+      </article>
+      <article class="card">
+        <div class="num">Who</div>
+        <h3>SF founders, devs, and engineers</h3>
+        <p>Hosted by Totem, with support from Entrepreneurs First.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="submit">
+    <p class="section-kicker">Submission</p>
+    <h2>What to turn in</h2>
+    <div class="grid-2">
+      <article class="card">
+        <div class="num">Required</div>
+        <h3>A working swarm built on Totem</h3>
+        <p>Show the swarm running, with example outputs.</p>
+      </article>
+      <article class="card">
+        <div class="num">Required</div>
+        <h3>A demo video</h3>
+        <p>Two minutes or less.</p>
+      </article>
+      <article class="card">
+        <div class="num">Optional</div>
+        <h3>A repo or setup link</h3>
+        <p>A repository or link with setup instructions.</p>
+      </article>
+      <article class="card">
+        <div class="num">Social</div>
+        <h3>A demo post</h3>
+        <p>Post the demo on X or LinkedIn and tag <strong>#TotemSwarm</strong>.</p>
+        <span class="tag">Hashtag not final</span>
+      </article>
+    </div>
+    <p class="rules">Entries must be lawful, SFW, and free of unlicensed IP or likenesses. One submission per person. Entrants agree to let Totem feature their work with credit.</p>
+  </section>
+
+  <section id="prizes">
+    <p class="section-kicker">Prizes</p>
+    <h2>Four ways to win</h2>
+    <p class="center-copy">Each entry can compete for the grand prize and one category prize. The prize pool and the judging panel are still to be announced.</p>
+    <div class="grid-4">
+      <article class="card prize">
+        <div>
+          <div class="num">Grand prize</div>
+          <h3>Best Overall</h3>
+        </div>
+        <div class="award soon">To be announced</div>
+      </article>
+      <article class="card prize">
+        <div>
+          <div class="num">Category</div>
+          <h3>Most Capable</h3>
+        </div>
+        <div class="award soon">To be announced</div>
+      </article>
+      <article class="card prize">
+        <div>
+          <div class="num">Category</div>
+          <h3>Most Creative</h3>
+        </div>
+        <div class="award soon">To be announced</div>
+      </article>
+      <article class="card prize">
+        <div>
+          <div class="num">Category</div>
+          <h3>Most Viral</h3>
+        </div>
+        <div class="award soon">To be announced</div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-kicker">Key dates</p>
+    <h2>How the night runs</h2>
+    <div class="dates">
+      <div class="date-row">
+        <div class="when">Now</div>
+        <div class="what">Registration open</div>
+      </div>
+      <div class="date-row hl">
+        <div class="when">Fri, Dec 4, 5 PM</div>
+        <div class="what">Build challenge at the EF office, with the VC panel</div>
+      </div>
+      <div class="date-row">
+        <div class="when">To be announced</div>
+        <div class="what">Submissions close</div>
+      </div>
+      <div class="date-row">
+        <div class="when">To be announced</div>
+        <div class="what">Winners announced</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cta" id="register">
+    <p class="section-kicker">Register</p>
+    <h2>Bring your laptop</h2>
+    <p>Register for Friday, December 4 at Entrepreneurs First to take part in the Totem Build Challenge.</p>
+    <a class="pill lg" href="https://luma.com/utnn5eo5">Register on Luma <span class="arrow">↗</span></a>
+  </aside>
+</main>
+
+<footer>
+  <span>Totem · Build the coolest agent swarm</span>
+  <a href="https://totemlayer.com">totemlayer.com</a>
+</footer>
+
+<script>
+(function () {
+  var cv = document.getElementById('swarm');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, nodes = [];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function size() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function init() {
+    nodes = [];
+    var n = W < 700 ? 34 : 70;
+    for (var i = 0; i < n; i++) nodes.push({
+      x: rnd(0, W), y: rnd(0, H),
+      vx: rnd(-0.22, 0.22), vy: rnd(-0.22, 0.22),
+      r: rnd(1.3, 3.1), hub: i % 8 === 0
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var link = Math.min(170, W * 0.2);
+    for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+      var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d = Math.sqrt(dx*dx + dy*dy);
+      if (d < link) {
+        ctx.strokeStyle = 'rgba(231,255,74,' + (0.16 * (1 - d / link)).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+      }
+    }
+    for (var k = 0; k < nodes.length; k++) {
+      var p = nodes[k];
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.hub ? p.r + 2.2 : p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.hub ? '#e7ff4a' : 'rgba(255,255,255,0.82)';
+      ctx.fill();
+      if (p.hub) {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 8, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(231,255,74,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+    }
+  }
+  function step() {
+    for (var i = 0; i < nodes.length; i++) {
+      var p = nodes[i]; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+  size(); init(); draw();
+  if (!reduce) requestAnimationFrame(step);
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { size(); init(); draw(); }, 150); });
+})();
+</script>
+</body>
+</html>
